@@ -20,7 +20,7 @@ app.add_middleware(
 )
 
 AREAS = ["pasto", "secundaria", "primaria"]
-TRANSFORM = np.array([[1, 1], [-1, 0], [0, -1]], dtype=float)
+TRANSFORM = np.array([[1, 1, 0], [-1, 0, -1], [0, -1, 1]], dtype=float)
 
 @lru_cache(maxsize=1)
 def demo_data():
@@ -107,7 +107,7 @@ def calculate_lab(values: LabRequest):
     return {
         'vector': v.tolist(), 'matrix': TRANSFORM.astype(int).tolist(),
         'terms': terms, 'result': np.round(output, 4).tolist(),
-        'explanations': ['Pasto − floresta secundária', 'Pasto − floresta primária'],
+        'explanations': ['Pasto − floresta secundária', 'Pasto − floresta primária', 'Floresta primária − floresta secundária'],
         'source': 'user_input',
     }
 
