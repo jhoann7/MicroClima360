@@ -64,9 +64,8 @@ function Laboratory({ initial }: { initial: [number, number, number] }) {
 }
 
 
-type ChallengeQuestion = { prompt: string; options: string[]; answer: number; explanation: string; tag: string }
 function Challenge({ records, onExplore }: { records: RecordPoint[]; onExplore: (timestamp: string) => void }) {
-  const [round,setRound]=useState(0), [question,setQuestion]=useState(0), [selected,setSelected]=useState<number|null>(null), [score,setScore]=useState(0), [finished,setFinished]=useState(false)
+  const [question,setQuestion]=useState(0), [selected,setSelected]=useState<number|null>(null), [score,setScore]=useState(0), [finished,setFinished]=useState(false)
   const [seed,setSeed]=useState(0)
   const samples=useMemo(()=>records.filter(r=>Number.isFinite(r.temperature.pasto)&&Number.isFinite(r.humidity.primaria)),[records])
   const quiz=useMemo(()=>{
@@ -74,7 +73,7 @@ function Challenge({ records, onExplore }: { records: RecordPoint[]; onExplore: 
     const pick=(n:number)=>samples[(Math.floor(samples.length*(n+0.37))+seed*173+n*89)%samples.length]
     const a=pick(1),b=pick(2),c=pick(3),f=(n:number)=>n.toFixed(1).replace('.',','),date=(s:string)=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)+' às '+s.slice(11,16)
     const pairs:[keyof RecordPoint['temperature'],keyof RecordPoint['temperature'],string][]=[['pasto','secundaria','Pasto − Secundária'],['pasto','primaria','Pasto − Primária'],['primaria','secundaria','Primária − Secundária']]
-    const pair=pairs[seed%3],diff=a.temperature[pair[0]]-a.temperature[pair[1]],rh=a.humidity.pasto
+    const pair=pairs[seed%3],diff=a.temperature[pair[0]]-a.temperature[pair[1]]
     const make=(prompt:string,opts:string[],answer:number,explanation:string,tag:string)=>({prompt,options:opts,answer,explanation,tag})
     return [
       make('Em '+date(a.timestamp)+', qual ambiente registrou a maior temperatura?', ['Pasto','Floresta secundária','Floresta primária'], [a.temperature.pasto,a.temperature.secundaria,a.temperature.primaria].indexOf(Math.max(a.temperature.pasto,a.temperature.secundaria,a.temperature.primaria)), 'Naquele instante, as temperaturas eram pasto '+f(a.temperature.pasto)+' °C, secundária '+f(a.temperature.secundaria)+' °C e primária '+f(a.temperature.primaria)+' °C.','OBSERVE'),
