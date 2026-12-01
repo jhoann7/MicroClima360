@@ -52,7 +52,7 @@ function Laboratory({ initial }: { initial: [number, number, number] }) {
         <span className="equationOperator">×</span>
         <div className={'equationUnit '+(phase === 1 ? 'emphasized' : '')}><span>Matriz de transformação</span><div className="equationMatrix">{[[1,1,0],[-1,0,-1],[0,-1,1]].map((row,i) => <div key={i}>{row.map((x,j) => <span key={j}>{x}</span>)}</div>)}</div><small>3 linhas × 3 colunas</small></div>
         <span className="equationOperator">=</span>
-        <div className={'equationUnit '+(phase >= 2 ? 'emphasized' : '')}><span>Vetor de diferenças</span><div className="equationVector">{result ? `[${result.result.map(n=>n.toFixed(1)).join('  ')}]` : '[ ?  ? ]'}</div><small>1 linha × 3 colunas</small></div>
+        <div className={'equationUnit '+(phase >= 2 ? 'emphasized' : '')}><span>Vetor de diferenças</span><div className="equationVector">{result ? `[${result.result.map(n=>n.toFixed(1)).join('  ')}]` : '[ ?  ?  ? ]'}</div><small>1 linha × 3 colunas</small></div>
       </div>
       {phase === 0 && <p className="phaseExplain">Cada posição do vetor contém a temperatura de um ambiente. A ordem é Pasto, Secundária e Primária.</p>}
       {phase === 1 && <p className="phaseExplain">Os coeficientes 1 e −1 indicam quais temperaturas serão somadas ou subtraídas. O zero exclui o ambiente daquela comparação.</p>}
