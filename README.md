@@ -12,9 +12,9 @@ O projeto foi desenvolvido como demonstração acadêmica no contexto da **Unive
 
 - **Monitoramento interativo:** gráficos de temperatura e umidade relativa nos três ambientes.
 - **Explorador microclimático:** seleção de dias, reprodução temporal das medições e navegação entre horários.
-- **Comparações térmicas:** visualização das diferenças de temperatura e dos horários de maior e menor contraste entre pasto e floresta primária.
+- **Comparações térmicas:** comparação entre todos os pares — pasto × secundária, pasto × primária e primária × secundária.
 - **Laboratório matricial:** ajuste manual de temperaturas e demonstração passo a passo de uma transformação linear.
-- **Desafio da feira:** três questões interativas com pontuação e explicações sobre os dados e a matemática.
+- **Desafio da feira:** quiz interativo e variado sobre leitura e interpretação de temperatura e umidade, com pontuação e explicações.
 - **Importação de CSV:** leitura de registros sincronizados no formato aceito pela API.
 - **Modo feira:** interface ampliada, apropriada para demonstração em tela grande.
 
