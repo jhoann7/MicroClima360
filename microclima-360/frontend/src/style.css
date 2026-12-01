@@ -46,3 +46,28 @@
 
 /* Etapa 6 — roteiro de apresentação e legibilidade em projetores */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a6f8d8;outline-offset:3px}@media(max-width:900px){.fairGuideBody{flex-direction:column;align-items:stretch}.fairGuideActions{justify-content:flex-start}}@media(max-width:700px){.fairGuide{padding:16px}.fairToolbar>span{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Atualização: navegação e controles adaptados a telas móveis */
+@media(max-width:700px){
+ .sidebar{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;flex-wrap:wrap;border-right:0;border-bottom:1px solid #1d3147}
+ .sidebar .logo{font-size:17px}.sidebar .logoIcon{width:34px;height:34px}
+ .sidebar .navTitle,.sidebar .sidebarBottom{display:none}
+ .sidebar button.navActive,.sidebar button.navDisabled{display:flex;width:auto;flex:1;justify-content:center;padding:10px 8px;font-size:11px;gap:7px;min-width:0;white-space:normal}
+ .sidebar button.navActive svg,.sidebar button.navDisabled svg{width:16px;height:16px;flex-shrink:0}
+ .main{padding:16px 12px 22px}
+ header{display:block}header h1{font-size:clamp(23px,7vw,32px)}
+ .headerActions{justify-content:flex-start;margin-top:12px}
+ .cards{grid-template-columns:1fr;gap:10px}.envCard{padding:16px}
+ .controls{flex-wrap:wrap}.controls input{order:5;flex-basis:100%}
+ .rangeLabels{margin-left:0;gap:6px}.rangeLabels span{font-size:10px}
+ .insights{grid-template-columns:1fr}.lower{grid-template-columns:1fr}
+ .chart{height:265px}.panel{padding:16px}
+ .dayPicker{gap:10px}.dayPicker select{width:100%;min-width:0}
+ .pairwiseBox{grid-template-columns:1fr}
+ .labLayout{grid-template-columns:1fr}.labEquation{flex-direction:column}
+ .challengeOptions{grid-template-columns:1fr}.challengePanel{padding:18px}
+ .phaseBar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .importGrid{grid-template-columns:1fr}
+}
+@media(min-width:701px) and (max-width:1000px){.sidebar{width:205px}.main{padding:24px}.lower{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .envCard:last-child{grid-column:1/-1}}
+.pairwiseBox{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}.pairwiseResult{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b1827;border:1px solid #243e4d;border-radius:12px;padding:14px;color:#a6bbcc}.pairwiseResult strong{font-size:20px;color:#73e4bf;white-space:nowrap}
