@@ -50,14 +50,14 @@ function Laboratory({ initial }: { initial: [number, number, number] }) {
       <div className="labEquation">
         <div className={'equationUnit '+(phase === 0 ? 'emphasized' : '')}><span>Vetor de temperaturas</span><div className="equationVector">[{values.map(v => v.toFixed(1)).join('  ')}]</div><small>1 linha × 3 colunas</small></div>
         <span className="equationOperator">×</span>
-        <div className={'equationUnit '+(phase === 1 ? 'emphasized' : '')}><span>Matriz de transformação</span><div className="equationMatrix">{[[1,1],[-1,0],[0,-1]].map((row,i) => <div key={i}>{row.map((x,j) => <span key={j}>{x}</span>)}</div>)}</div><small>3 linhas × 2 colunas</small></div>
+        <div className={'equationUnit '+(phase === 1 ? 'emphasized' : '')}><span>Matriz de transformação</span><div className="equationMatrix">{[[1,1,0],[-1,0,-1],[0,-1,1]].map((row,i) => <div key={i}>{row.map((x,j) => <span key={j}>{x}</span>)}</div>)}</div><small>3 linhas × 3 colunas</small></div>
         <span className="equationOperator">=</span>
-        <div className={'equationUnit '+(phase >= 2 ? 'emphasized' : '')}><span>Vetor de diferenças</span><div className="equationVector">{result ? `[${result.result.map(n=>n.toFixed(1)).join('  ')}]` : '[ ?  ? ]'}</div><small>1 linha × 2 colunas</small></div>
+        <div className={'equationUnit '+(phase >= 2 ? 'emphasized' : '')}><span>Vetor de diferenças</span><div className="equationVector">{result ? `[${result.result.map(n=>n.toFixed(1)).join('  ')}]` : '[ ?  ? ]'}</div><small>1 linha × 3 colunas</small></div>
       </div>
       {phase === 0 && <p className="phaseExplain">Cada posição do vetor contém a temperatura de um ambiente. A ordem é Pasto, Secundária e Primária.</p>}
       {phase === 1 && <p className="phaseExplain">Os coeficientes 1 e −1 indicam quais temperaturas serão somadas ou subtraídas. O zero exclui o ambiente daquela comparação.</p>}
-      {phase === 2 && result && <div className="calculationSteps"><div>{values[0].toFixed(1)} × 1 + {values[1].toFixed(1)} × (−1) + {values[2].toFixed(1)} × 0 = <b>{result.result[0].toFixed(1)} °C</b></div><div>{values[0].toFixed(1)} × 1 + {values[1].toFixed(1)} × 0 + {values[2].toFixed(1)} × (−1) = <b>{result.result[1].toFixed(1)} °C</b></div></div>}
-      {phase === 3 && result && <div className="labResults">{result.result.map((n,i)=><div key={i}><span>{result.explanations[i]}</span><strong>{n > 0 ? '+' : ''}{n.toFixed(1)} °C</strong><small>{n > 0 ? 'Pasto mais quente' : n < 0 ? 'Pasto mais frio' : 'Mesma temperatura'}</small></div>)}</div>}
+      {phase === 2 && result && <div className="calculationSteps"><div>{values[0].toFixed(1)} × 1 + {values[1].toFixed(1)} × (−1) + {values[2].toFixed(1)} × 0 = <b>{result.result[0].toFixed(1)} °C</b> · Pasto − Secundária</div><div>{values[0].toFixed(1)} × 1 + {values[1].toFixed(1)} × 0 + {values[2].toFixed(1)} × (−1) = <b>{result.result[1].toFixed(1)} °C</b> · Pasto − Primária</div><div>{values[0].toFixed(1)} × 0 + {values[1].toFixed(1)} × (−1) + {values[2].toFixed(1)} × 1 = <b>{result.result[2].toFixed(1)} °C</b> · Primária − Secundária</div></div>}
+      {phase === 3 && result && <div className="labResults">{result.result.map((n,i)=><div key={i}><span>{result.explanations[i]}</span><strong>{n > 0 ? '+' : ''}{n.toFixed(1)} °C</strong><small>{n > 0 ? 'Primeiro ambiente mais quente' : n < 0 ? 'Primeiro ambiente mais frio' : 'Temperaturas iguais'}</small></div>)}</div>}
       <div className="labBottom"><span>Operação executada em Python + NumPy</span><button className="primaryButton" disabled={!result} onClick={() => setPhase(p => p === 3 ? 0 : p+1)}>{phase === 3 ? 'Recomeçar explicação' : 'Próximo passo'} <ArrowRight size={16}/></button></div>
     </section>
   </div>
