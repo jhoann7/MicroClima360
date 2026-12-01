@@ -48,6 +48,7 @@ def demo_data():
             "differences": {
                 "pasto_menos_secundaria": round(float(differences[i, 0]), 2),
                 "pasto_menos_primaria": round(float(differences[i, 1]), 2),
+                "primaria_menos_secundaria": round(float(temp[i, 2] - temp[i, 1]), 2),
             },
         }
         for i in range(len(timestamps))
@@ -69,7 +70,7 @@ def load_bundled_data():
                 'timestamp': row['timestamp'],
                 'temperature': dict(zip(AREAS, temps)),
                 'humidity': dict(zip(AREAS, hums)),
-                'differences': {'pasto_menos_secundaria': round(float(dif[0]),4), 'pasto_menos_primaria': round(float(dif[1]),4)},
+                'differences': {'pasto_menos_secundaria': round(float(dif[0]),4), 'pasto_menos_primaria': round(float(dif[1]),4), 'primaria_menos_secundaria': round(float(temps[2] - temps[1]),4)},
             })
     return result
 
@@ -169,6 +170,7 @@ async def import_csv(file: UploadFile = File(...)):
             "differences": {
                 "pasto_menos_secundaria": round(float(dif[0]), 4),
                 "pasto_menos_primaria": round(float(dif[1]), 4),
+                "primaria_menos_secundaria": round(float(t[2] - t[1]), 4),
             },
         })
     uploaded_records = result
